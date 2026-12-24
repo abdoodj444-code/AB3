@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#080808">
+<title>برا السالفة</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="connectionOverlay" class="connection-overlay" role="status" aria-live="polite">
+  <div class="connection-content">
+    <div class="connection-crown">♛</div>
+    <div class="connection-brand">برا السالفة</div>
+    <div class="connection-spinner" aria-hidden="true"></div>
+    <h2 id="connectionTitle">جارٍ تجهيز عالم اللعب...</h2>
+    <p id="connectionStatus">يتم الاتصال بالخادم، قد يستغرق ذلك لحظات.</p>
+    <div class="connection-footer">AB3_X</div>
+  </div>
+</div>
+<main class="app-shell">
+<header class="hero"><div class="brand-icon">♛</div><div><h1>برا السالفة</h1><p>لعبة الذكاء والتخمين الجماعية</p></div></header>
+<section id="authPanel" class="panel auth-panel"><div class="eyebrow">أهلاً بك في اللعبة</div><h2>ما اسمك؟</h2><input id="authName" maxlength="20" placeholder="اكتب اسم اللاعب" autocomplete="nickname"><button id="guestLoginBtn" class="btn primary">دخول اللعبة</button><p id="authError" class="error hidden"></p></section>
+<section id="lobbyPanel" class="hidden">
+<div class="profile panel"><div><span class="muted">مرحباً بعودتك</span><h2 id="profileName">لاعب</h2><p id="profileMeta" class="muted"></p></div><div class="head-actions"><button id="openFriendsBtn" class="icon-btn" aria-label="الأصدقاء">♧</button><button id="openSettingsBtn" class="icon-btn" aria-label="الإعدادات">⚙</button></div></div>
+<div class="panel home-actions"><div class="section-head"><div><span class="eyebrow">ابدأ المغامرة</span><h2>العب الآن</h2></div></div><label for="playerColor">لون اسمك داخل الغرفة</label><input id="playerColor" type="color" value="#e6b94f" class="color-input"><label for="roomCode">رمز الغرفة</label><input id="roomCode" maxlength="8" placeholder="مثال: A7K92Q" autocapitalize="characters"><button id="joinBtn" class="btn secondary">دخول غرفة</button><button id="createBtn" class="btn primary">＋ إنشاء غرفة</button><button id="offlineBtn" class="btn ghost">اللعب دون اتصال</button><p id="homeError" class="error hidden"></p></div>
+<div class="panel compact-panel"><div class="section-head"><h3>إحصائياتي</h3><span class="muted">تقدمك</span></div><div class="stats"><div><b id="scoreStat">0</b><span>النقاط</span></div><div><b id="winsStat">0</b><span>الانتصارات</span></div><div><b id="roundsStat">0</b><span>الجولات</span></div></div></div>
+</section>
+<section id="game" class="hidden">
+<div class="room-head panel"><div><span class="muted">رمز الغرفة</span><strong id="roomLabel">------</strong></div><div class="head-actions"><button id="copyRoomBtn" class="icon-btn">نسخ</button><button id="openGameSettingsBtn" class="icon-btn">⚙</button><button id="leaveRoomBtn" class="icon-btn danger-text">خروج</button></div></div>
+<div id="lobbyStage" class="panel hidden"><div class="section-head"><div><span class="eyebrow">غرفة الانتظار</span><h2>اللاعبون <small id="playerCount"></small></h2></div><span class="live-dot">● مباشر</span></div><ul id="playersList" class="players-list"></ul><div class="lobby-footer"><p id="categoryLabel" class="muted"></p><button id="startBtn" class="btn primary hidden">ابدأ الجولة</button><p id="waitingText" class="muted"></p></div></div>
+<div id="advancedStage" class="panel hidden"><div class="stage-top"><div><span class="eyebrow" id="phaseEyebrow">الجولة</span><h2 id="phaseTitle">مرحلة الأسئلة</h2></div><button id="requestVoteBtn" class="btn mini ghost">التصويت</button></div><div id="phaseContent"></div><div id="phaseActions" class="phase-actions"></div></div>
+<div class="panel chat-panel"><div class="section-head"><h3>المحادثة</h3><span class="muted">رسائل الغرفة</span></div><div id="messages" class="messages"></div><div class="chat-row"><input id="chatInput" maxlength="250" placeholder="اكتب رسالة..."><button id="sendBtn" class="btn primary">إرسال</button></div><p id="chatError" class="error hidden"></p></div>
+</section>
+<section id="offlinePanel" class="hidden panel"><div class="section-head"><div><span class="eyebrow">وضع دون اتصال</span><h2>اللعب المحلي</h2></div><button id="exitOfflineBtn" class="icon-btn">رجوع</button></div><div id="offlineSetup"><p class="muted">مرّر الهاتف بين اللاعبين. لا تحتاج إلى اتصال بالإنترنت.</p><label>عدد اللاعبين</label><input id="offlineCount" type="number" min="3" max="12" value="4"><label>أسماء اللاعبين (اسم في كل سطر)</label><textarea id="offlineNames" rows="5" placeholder="أحمد&#10;محمد&#10;سارة&#10;ياسين"></textarea><label>اختر فئة الجولة</label><div id="offlineCategoryGrid" class="category-grid"></div><button id="offlineStartBtn" class="btn primary">ابدأ الجولة المحلية</button></div><div id="offlineContent"></div></section>
+<div id="settingsModal" class="modal hidden"><div class="modal-box"><div class="section-head"><h2>الإعدادات</h2><button class="icon-btn" data-close="settingsModal">✕</button></div><label>تغيير الاسم</label><div class="inline"><input id="renameInput" maxlength="20"><button id="saveNameBtn" class="btn secondary">حفظ</button></div><h3>الصوت</h3><button id="toggleMusicBtn" class="btn ghost">الموسيقى: تشغيل</button><button id="toggleSfxBtn" class="btn ghost">المؤثرات: تشغيل</button><label>مستوى الصوت</label><input id="volumeSlider" type="range" min="0" max="100" value="30"><p id="settingsError" class="error hidden"></p></div></div>
+<div id="friendsModal" class="modal hidden"><div class="modal-box"><div class="section-head"><h2>الأصدقاء</h2><button class="icon-btn" data-close="friendsModal">✕</button></div><label>معرّف اللاعب (6 أرقام أو أكثر)</label><div class="inline"><input id="friendIdInput" inputmode="numeric" placeholder="123456"><button id="addFriendBtn" class="btn secondary">إرسال طلب</button></div><p id="profileError" class="error hidden"></p><h3>طلبات واردة</h3><ul id="requestsList" class="friends-list"></ul><h3>قائمة الأصدقاء</h3><ul id="friendsList" class="friends-list"></ul></div></div>
+<div id="inviteModal" class="modal hidden"><div class="modal-box"><div class="section-head"><h2>دعوة صديق إلى الغرفة</h2><button class="icon-btn" data-close="inviteModal">✕</button></div><p class="muted">اختر صديقًا متصلًا لإرسال دعوة.</p><ul id="inviteFriendsList" class="friends-list"></ul></div></div>
+<div id="categoryModal" class="modal hidden"><div class="modal-box"><div class="section-head"><h2>اختر الفئة</h2><button class="icon-btn" data-close="categoryModal">✕</button></div><div id="categoryGrid" class="category-grid"></div><button id="confirmCreateBtn" class="btn primary">إنشاء الغرفة</button></div></div>
+<p id="notice" class="notice" role="status"></p><footer>برا السالفة · صُممت للّعب الجماعي</footer>
+</main><script src="https://cdn.socket.io/4.8.1/socket.io.min.js" crossorigin="anonymous"></script><script src="app.js"></script></body></html>
